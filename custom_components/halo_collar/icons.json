@@ -1,0 +1,62 @@
+{
+  "entity": {
+    "device_tracker": {
+      "location": {
+        "default": "mdi:dog"
+      }
+    },
+    "sensor": {
+      "connection": {
+        "default": "mdi:connection"
+      },
+      "geofence": {
+        "default": "mdi:fence"
+      },
+      "configuration_sync": {
+        "default": "mdi:sync"
+      },
+      "last_telemetry": {
+        "default": "mdi:clock-outline"
+      },
+      "firmware_update_status": {
+        "default": "mdi:chip"
+      },
+      "recent_corrections": {
+        "default": "mdi:alert-circle-outline"
+      }
+    },
+    "binary_sensor": {
+      "fences": {
+        "default": "mdi:fence"
+      },
+      "beacons": {
+        "default": "mdi:access-point"
+      },
+      "walk": {
+        "default": "mdi:walk"
+      },
+      "fences_synchronized": {
+        "default": "mdi:sync"
+      }
+    },
+    "button": {
+      "find_collar": {
+        "default": "mdi:volume-high"
+      }
+    },
+    "switch": {
+      "fences_switch": {
+        "default": "mdi:fence",
+        "state": {
+          "off": "mdi:fence-electric"
+        }
+      },
+      "beacons_switch": {
+        "default": "mdi:access-point",
+        "state": {
+          "off": "mdi:access-point-off"
+        }
+      }
+    }
+  }
+}
