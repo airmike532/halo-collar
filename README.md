@@ -60,6 +60,8 @@ pip install -r requirements_test.txt
 pytest
 ```
 
+Python 3.14. The Halo API is mocked: no test signs in, reaches Halo or sends a command to a collar. The harness is made for Linux; on Skynet (Windows) run `C:\SkynetLocal\venvs\halo-test.cmd`, which adds the few stand-ins it needs.
+
 ## Privacy
 
 Diagnostics redact the email, tokens, app instance id, collar serial, and coordinates. Pet names stay so the file is usable. Do not share an unredacted debug log; telemetry can contain a precise location.

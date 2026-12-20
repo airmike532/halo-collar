@@ -2,6 +2,9 @@
 
 Fork of [KyleTeal/ha-halo-collar](https://github.com/KyleTeal/ha-halo-collar). The upstream integration is read-only.
 
+## Unreleased - 2026-12-20
+- Tests only: cover the manual feedback commands and buttons, the mobile registration and the wake-up; the write guard now lists every allowed write. No change to the integration.
+
 ## 0.1.5 - 2026-12-06
 - Wake the collar before every feedback command: request fresh telemetry from Halo (account map with RefreshTelemetry=True), wait up to 12 s for a new collar report, then send. Commands sent to a sleeping collar were accepted by Halo but never played.
 - Refuse to send when Halo shows the collar offline.
