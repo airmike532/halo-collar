@@ -2,7 +2,7 @@
 
 Unofficial Home Assistant integration for a [Halo Collar](https://www.halocollar.com/) account. It signs in with your Halo email and password, polls location and collar state, and (in this fork) can send a few commands to the collar.
 
-This is a private fork of [KyleTeal/ha-halo-collar](https://github.com/KyleTeal/ha-halo-collar), version **0.1.5**. The upstream MIT license is kept in [LICENSE](LICENSE). Changes by version are in [CHANGELOG.md](CHANGELOG.md).
+This is a fork of [KyleTeal/ha-halo-collar](https://github.com/KyleTeal/ha-halo-collar), version **0.1.5**. The upstream MIT license is kept in [LICENSE](LICENSE). Changes by version are in [CHANGELOG.md](CHANGELOG.md).
 
 This project is not affiliated with, endorsed by, or supported by Halo Collar.
 
@@ -34,7 +34,7 @@ Pets without a collar still appear, with their entities unavailable.
 - **Wakes the collar before each feedback command** (0.1.5). Collars sleep between reports. Halo accepts a short-lived command sent to a sleeping collar and answers success, but the collar never plays it. The fork now asks Halo for fresh telemetry (the same call the Halo app makes when it opens), waits up to 12 seconds for a new collar report, then sends. Expect a 3 to 4 second delay per press. It refuses if Halo shows the collar offline.
 - Every feedback send is logged as a warning and kept in the diagnostics (type, command number, deadline, whether the collar woke).
 
-Success from Halo means Halo's cloud took the command, not that the collar acted. Test on a collar that is off the dog first.
+Success from Halo means Halo's cloud took the command, not that the collar acted. Depending on the pet's settings in the Halo app, Boundary and Emergency can deliver vibration or static correction. Test on a collar that is off the dog first, and never put these buttons in an automation.
 
 There is still no way to start or stop a walk, edit fences or install firmware.
 
@@ -60,7 +60,7 @@ pip install -r requirements_test.txt
 pytest
 ```
 
-Python 3.14. The Halo API is mocked: no test signs in, reaches Halo or sends a command to a collar. The harness is made for Linux; on Skynet (Windows) run `C:\SkynetLocal\venvs\halo-test.cmd`, which adds the few stand-ins it needs.
+Python 3.14. The Halo API is mocked: no test signs in, reaches Halo or sends a command to a collar. The harness is made for Linux.
 
 ## Privacy
 

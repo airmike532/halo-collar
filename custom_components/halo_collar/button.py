@@ -1,4 +1,4 @@
-"""Find Collar: the collar's locate tone (Skynet fork, 2026-11-25). Feedback buttons (2026-12-01, Michael's request):
+"""Find Collar: the collar's locate tone (Skynet fork, 2026-11-25). Feedback buttons (2026-12-01):
 Warning, Boundary, Emergency and Whistle, the same as the Halo app's Send Feedback panel. What each does on the collar
 (tone, vibration, static) is set per dog in the Halo app."""
 

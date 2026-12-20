@@ -1,7 +1,7 @@
 """Guard what the integration may ask Halo to do (Skynet fork).
 
 Reads, the OAuth token request, and a fixed list of writes: find the collar, fences on/off, beacons on/off, registering
-Home Assistant as a mobile device, and manual feedback (0.1.2, Michael's request). A new write path, or feedback sent from
+Home Assistant as a mobile device, and manual feedback (0.1.2). A new write path, or feedback sent from
 anywhere but a button press, fails the build until this list is changed on purpose.
 """
 

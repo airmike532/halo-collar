@@ -1,5 +1,5 @@
 """Async Halo API client: reads, plus commands (Skynet fork): find collar, fences, beacons, and manual feedback
-(Warning, Boundary, Emergency, Whistle - added 2026-12-01 at Michael's request)."""
+(Warning, Boundary, Emergency, Whistle - added 2026-12-01)."""
 
 from __future__ import annotations
 
@@ -112,8 +112,8 @@ class HaloClient:
         return await self._send(f"/beacon/set-is-assigned/{pet_id}", {"IsAssigned": bool(enabled)})
 
     # ---- Skynet fork (2026-12-01): manual feedback, like the Halo app's "Send Feedback" panel ----
-    # Michael asked for it with the collars off the dogs for testing. Request shape from the unofficial client
-    # sevenlayercookie/halo-collar-api (run-instant-correction). App button -> Halo type (Michael: Oakley's warning is a
+    # Test with the collar off the dog. Request shape from the unofficial client
+    # sevenlayercookie/halo-collar-api (run-instant-correction). App button -> Halo type (for example, warning can be a
     # tone, boundary tone + vibration, emergency static): Warning -> Warning, Boundary -> FirstTime, Emergency ->
     # Escalation, Whistle -> ReturnWhistle. What the collar does for each comes from the dog's settings in the Halo app.
     # Halo numbers every command per pet; a stale number answers "oldcommandnumber" with the current one, so this
@@ -192,7 +192,7 @@ class HaloClient:
             }
             result = await self._send(f"/pet/{pet_id}/run-instant-correction/", body, method="POST")
             answer = str(result.get("result", "")).casefold() if isinstance(result, dict) else ""
-            # 2026-12-01: kept as a warning so it can be read from Home Assistant's log (Oakley's first whistle was taken but never played)
+            # 2026-12-01: kept as a warning so it can be read from Home Assistant's log (a first whistle was taken but never played)
             _LOGGER.warning("Halo feedback %s to pet ...%s: mobile %s, command %s -> %s", kind, pet_id[-4:], mobile_id, number,
                             {k: v for k, v in result.items() if k in ("result", "currentCommandNumber", "message", "errorCode")} if isinstance(result, dict) else result)
             self.feedback_log = (self.feedback_log + [{

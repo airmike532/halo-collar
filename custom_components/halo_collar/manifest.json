@@ -5,8 +5,8 @@
     "@KyleTeal"
   ],
   "config_flow": true,
-  "documentation": "https://github.com/KyleTeal/ha-halo-collar",
-  "issue_tracker": "https://github.com/KyleTeal/ha-halo-collar/issues",
+  "documentation": "https://github.com/airmike532/halo-collar",
+  "issue_tracker": "https://github.com/airmike532/halo-collar/issues",
   "integration_type": "hub",
   "iot_class": "cloud_polling",
   "requirements": [],
